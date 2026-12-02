@@ -2187,4 +2187,32 @@ window.quizConfig = {
       nextId: null,
     },
   },
+
+  // ===== PROMO-JAN1 START =====
+  // Temporary "prices increase January 1" display on the FINAL screen only.
+  // - `plans` / `devices` hold the prices that take effect on Jan 1 (shown crossed out).
+  //   The real current prices still come from sl_global_* (unchanged).
+  // - The promo hides itself automatically at `endsAt` (midnight Pacific, PST = UTC-8).
+  // - To remove: delete this whole block (see the PROMO-JAN1 markers in quiz-app.js
+  //   and the notes file for the Webflow + CSS cleanup).
+  promoJan1: {
+    endsAt: "2027-01-01T00:00:00-08:00",
+    plans: {
+      share: { basic: 175, plus: 225, premium: 290 },
+      level_1: { basic: 140, plus: 200, premium: 260 },
+      level_2: { basic: 180, plus: 235, premium: 305 },
+    },
+    devices: {
+      s7: { "rent 120": 39 },
+    },
+    infoIconUrl:
+      "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/69a9fcbcf5cd846f8b7e504b_icon%20info.png",
+    srOldLabel: "Price starting January 1:",
+    srNewLabel: "Current price:",
+    planAriaLabel: "More information about plan pricing",
+    deviceAriaLabel: "More information about device pricing",
+    planTipText: "placeholder",
+    deviceTipText: "placeholder",
+  },
+  // ===== PROMO-JAN1 END =====
 };
