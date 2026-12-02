@@ -2211,8 +2211,10 @@ window.quizConfig = {
     srNewLabel: "Current price:",
     planAriaLabel: "More information about plan pricing",
     deviceAriaLabel: "More information about device pricing",
-    planTipText: "placeholder",
-    deviceTipText: "placeholder",
+    planTipText:
+      "Price increases January 1, 2027. Activate by December 31, 2026 to secure today’s price.",
+    deviceTipText:
+      "Price increases January 1, 2027. Activate by December 31, 2026 to secure today’s price.",
   },
   // ===== PROMO-JAN1 END =====
 };
