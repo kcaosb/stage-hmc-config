@@ -14,6 +14,11 @@ const QUIZ_DEVICES = ["s7", "cellular 2"];
 // Free-text companion answers are stored as `${nodeId}${OTHER_TEXT_SUFFIX}`.
 const OTHER_TEXT_SUFFIX = "_otherText";
 
+// PROMO-JAN1 START
+// Hover-out delay timer for the final-screen price info tooltips.
+let promoCloseTimer = null;
+// PROMO-JAN1 END
+
 const app = createApp({
   name: "quiz",
   data() {
@@ -56,6 +61,11 @@ const app = createApp({
       inquiryMessage: "",
       inquiryModalState: "form",
       inquiryModalError: "",
+
+      // PROMO-JAN1 START
+      // Which price info tooltip is open: "plan", "device" or null.
+      promoTip: null,
+      // PROMO-JAN1 END
     };
   },
   computed: {
@@ -1503,24 +1513,29 @@ const app = createApp({
 
       return row;
     },
-    async submitToMake() {
-      if (!this.MAKE_WEBHOOK_URL) {
-        throw new Error("MAKE_WEBHOOK_URL is missing");
-      }
-
+    async submitToMake(attempts = 3) {
       const payload = this.buildSubmissionRow();
-
-      const res = await fetch(this.MAKE_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const text = await res.text();
-        throw new Error(`Make webhook failed: ${res.status} ${text}`);
+      let lastErr;
+      for (let i = 0; i < attempts; i++) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        try {
+          const res = await fetch(this.MAKE_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: ctrl.signal,
+          });
+          if (res.ok) return true;
+          lastErr = new Error(`Make webhook failed: ${res.status}`);
+        } catch (e) {
+          lastErr = e;
+        } finally {
+          clearTimeout(timer);
+        }
+        await new Promise((r) => setTimeout(r, 500 * (i + 1)));
       }
-      return true;
+      throw lastErr;
     },
     normalizePlanParam(plan) {
       return String(plan || "")
@@ -1600,6 +1615,15 @@ const app = createApp({
 
       if (price === undefined || price === null) return "";
 
+      // PROMO-JAN1 START
+      const promoHtml = this.promoPriceHtml(
+        this.promoPlanOld(planNode),
+        price,
+        "mo",
+      );
+      if (promoHtml) return promoHtml;
+      // PROMO-JAN1 END
+
       return `$${price}<span style='font-size: 12px;'>/mo</span>`;
     },
     programKeyFromLabel(label) {
@@ -1668,6 +1692,15 @@ const app = createApp({
       if (!pricing) return "";
 
       if (String(res?.ownership || "").toLowerCase() === "rent") {
+        // PROMO-JAN1 START
+        const promoHtml = this.promoPriceHtml(
+          this.promoDeviceOld(res),
+          this.resolvePriceRef(pricing.monthlyRef),
+          "mo",
+        );
+        if (promoHtml) return promoHtml;
+        // PROMO-JAN1 END
+
         return this.finalMonthlyHtml(res);
       }
 
@@ -1698,6 +1731,129 @@ const app = createApp({
         !device.includes("monitored client")
       );
     },
+
+    // ===== PROMO-JAN1 START =====
+    // Temporary "prices increase January 1" display on the final screen.
+    // Config lives in `promoJan1` in quiz-config.js. Display only: nothing
+    // here touches the cart, NetSuite ids, answers or the Make payload.
+    // To remove: delete this block, the other PROMO-JAN1 blocks, and the
+    // `promoCloseTimer` / `promoTip` lines near the top of this file.
+
+    // True until `endsAt` (midnight Pacific, Jan 1). After that the promo is
+    // invisible and the normal price markup renders again.
+    promoActive() {
+      const p = this.cfg?.promoJan1;
+      if (!p || !p.endsAt) return false;
+      const end = Date.parse(p.endsAt);
+      return Number.isFinite(end) && Date.now() < end;
+    },
+    // Jan 1 plan price for the selected plan, or null when the strikethrough
+    // should not show (promo over, no price configured, or the Jan 1 price is
+    // not actually higher than today's, e.g. if the real prices were already
+    // updated).
+    promoPlanOld(planNode) {
+      if (!this.promoActive() || !planNode) return null;
+      const program =
+        planNode.programKey === "level1"
+          ? "level_1"
+          : planNode.programKey === "level2"
+            ? "level_2"
+            : planNode.programKey;
+      const current = this.planPrices?.[program]?.[planNode.planKey];
+      const next = this.cfg.promoJan1.plans?.[program]?.[planNode.planKey];
+      return typeof current === "number" && typeof next === "number" && next > current
+        ? next
+        : null;
+    },
+    // Jan 1 price for a rented device (only configured commitments, so the
+    // 365-day rental and all purchases return null), same rules as above.
+    promoDeviceOld(finalNode) {
+      if (!this.promoActive() || !finalNode) return null;
+      if (String(finalNode.ownership || "").toLowerCase() !== "rent") return null;
+      const device = this.normalizeDeviceKey(finalNode.device);
+      const commitment = this.resolveRentOrBuy(finalNode);
+      const next = this.cfg.promoJan1.devices?.[device]?.[commitment];
+      const current = this.resolvePriceRef(finalNode.pricing?.monthlyRef);
+      return typeof current === "number" && typeof next === "number" && next > current
+        ? next
+        : null;
+    },
+    // Crossed-out Jan 1 price, then today's price in blue. "" when there is
+    // no promo price so callers fall back to the normal markup.
+    promoPriceHtml(oldPrice, currentPrice, unit) {
+      if (typeof oldPrice !== "number" || typeof currentPrice !== "number")
+        return "";
+      const p = this.cfg.promoJan1;
+      return (
+        `<s class="promo-old"><span class="promo-sr">${p.srOldLabel} </span>$${oldPrice}</s> ` +
+        `<span class="promo-new"><span class="promo-sr">${p.srNewLabel} </span>$${currentPrice}</span>` +
+        `<span class="promo-unit">/${unit}</span>`
+      );
+    },
+
+    // ----- info icon tooltip -----
+    // Mouse: opens on hover. Touch: opens/closes on tap. Keyboard: opens on
+    // focus, closes on blur or Escape. Tapping/clicking anywhere else closes it.
+    promoCanHover() {
+      return !!(
+        window.matchMedia &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      );
+    },
+    promoOpenTip(key) {
+      clearTimeout(promoCloseTimer);
+      this.promoTip = key;
+      document.addEventListener("pointerdown", this.promoOnOutside);
+      document.addEventListener("keydown", this.promoOnKeydown);
+    },
+    promoCloseTip() {
+      clearTimeout(promoCloseTimer);
+      this.promoTip = null;
+      document.removeEventListener("pointerdown", this.promoOnOutside);
+      document.removeEventListener("keydown", this.promoOnKeydown);
+    },
+    promoOnOutside(e) {
+      const t = e && e.target;
+      if (t && t.closest && t.closest(".promo-tip-wrap")) return;
+      this.promoCloseTip();
+    },
+    promoOnKeydown(e) {
+      if (e && e.key === "Escape") this.promoCloseTip();
+    },
+    promoHover(key, on) {
+      if (!this.promoCanHover()) return;
+      clearTimeout(promoCloseTimer);
+      if (on) {
+        this.promoOpenTip(key);
+      } else {
+        // Short delay so the pointer can travel onto the tooltip itself.
+        promoCloseTimer = setTimeout(() => {
+          if (this.promoTip === key) this.promoCloseTip();
+        }, 150);
+      }
+    },
+    promoToggle(key) {
+      if (this.promoCanHover()) {
+        this.promoOpenTip(key);
+      } else if (this.promoTip === key) {
+        this.promoCloseTip();
+      } else {
+        this.promoOpenTip(key);
+      }
+    },
+    promoFocus(key, e) {
+      let keyboard = true;
+      try {
+        keyboard = !!(e && e.target && e.target.matches(":focus-visible"));
+      } catch (err) {
+        keyboard = true;
+      }
+      if (keyboard) this.promoOpenTip(key);
+    },
+    promoBlur(key) {
+      if (this.promoTip === key) this.promoCloseTip();
+    },
+    // ===== PROMO-JAN1 END =====
   },
 });
 
