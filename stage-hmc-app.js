@@ -56,6 +56,7 @@ const app = createApp({
       inquiryMessage: "",
       inquiryModalState: "form",
       inquiryModalError: "",
+
     };
   },
   computed: {
@@ -1703,6 +1704,7 @@ const app = createApp({
         !device.includes("monitored client")
       );
     },
+
   },
 });
 
