@@ -107,6 +107,7 @@ const app = createApp({
     canSubmitEmail() {
       const email = String(this.emailResults?.email || "").trim();
       if (!email) return false;
+      if (!this.terms) return false;
 
       const hear = String(this.hear || "").trim();
       if (!hear) return false;
@@ -448,7 +449,7 @@ const app = createApp({
 
       if (!this.isMonitoredClientConfirmed()) {
         el.setCustomValidity(
-          "Please confirm this is the monitored client's email and that monitoring begins after checkout.",
+          "Please check the box to agree before continuing.",
         );
         el.reportValidity();
         return false;
@@ -1318,6 +1319,7 @@ const app = createApp({
       this.emailModalState = "form";
       this.emailModalError = "";
       this.emailForResults = this.emailResults.email || "";
+      this.terms = false;
       this.hear = "";
       this.howHearOther = "";
       this.howHearRC = "";
