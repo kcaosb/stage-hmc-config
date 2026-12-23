@@ -1,5 +1,5 @@
 window.quizConfig = {
-  version: "2026-12-22",
+  version: "2027-01-01",
   startId: "q1_useCase",
   devices: {
     s7: {
@@ -306,7 +306,7 @@ window.quizConfig = {
       headlineHtml:
         "<span style='font-size: 16px;'>We suggest our</span><br/><span style='color: #00abdf;'>Level 2 - Daily Testing Program</span>",
       textHtml:
-        "<span style='font-size: 16px;'>Consistent monitoring, 7 days a week. Testing schedules managed by Soberlink.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $180<span style='font-size: 10px;'>/mo</span> to $285<span style='font-size: 10px;'>/mo</span></span>",
+        "<span style='font-size: 16px;'>Consistent monitoring, 7 days a week. Testing schedules managed by Soberlink.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $180<span style='font-size: 10px;'>/mo</span> to $305<span style='font-size: 10px;'>/mo</span></span>",
       imageUrl:
         "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/69a8913be2c8175724ce3d4f_Level-1-Photo%201.avif",
       primaryCta: { label: "Next", nextId: "qA6L2_shareScope_submitter" },
@@ -477,7 +477,7 @@ window.quizConfig = {
       headlineHtml:
         "<span style='font-size: 16px;'>We suggest our</span><br/> <span style='color: #00abdf;'>Level 1 - Parenting Time Only Program</span>",
       textHtml:
-        "<span style='font-size: 16px;'>This plan allows you to test only on days that you need to show proof of sobriety.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $140<span style='font-size: 10px;'>/mo</span> to $245<span style='font-size: 10px;'>/mo</span></span>",
+        "<span style='font-size: 16px;'>This plan allows you to test only on days that you need to show proof of sobriety.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $140<span style='font-size: 10px;'>/mo</span> to $260<span style='font-size: 10px;'>/mo</span></span>",
       imageUrl:
         "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/69a8913be2c8175724ce3d4f_Level-1-Photo%201.avif",
       primaryCta: { label: "Next", nextId: "qA6L1_testingDays_submitter" },
@@ -500,7 +500,7 @@ window.quizConfig = {
         {
           value: "needMoreThanTwenty",
           labelHtml:
-            "I need more than 20 testing days a month.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $245<span style='font-size: 10px;'>/mo</span></span>",
+            "I need more than 20 testing days a month.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $260<span style='font-size: 10px;'>/mo</span></span>",
           icon: {
             url: "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/69a8be1088cb4c64a242b2bd_Icon-Calendar-20-Plus-Days.avif",
             alt: "calendar icon",
@@ -688,7 +688,7 @@ window.quizConfig = {
         {
           value: "oneContact",
           labelHtml:
-            "<span class='u-normal'>I need my</span> results shared <span class='u-normal'> with</span> one contact.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $180<span style='font-size: 10px;'>/mo</span></span>",
+            "<span class='u-normal'>I need my</span> results shared <span class='u-normal'> with</span> one contact.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $175<span style='font-size: 10px;'>/mo</span></span>",
           icon: {
             url: "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/698131dd4bad2f8d698ab385_One%20Person.png",
             alt: "one person",
@@ -977,9 +977,9 @@ window.quizConfig = {
       id: "qB4b_level2_intro_receiver",
       type: "info",
       headlineHtml:
-        "<span style='font-size: 20px;'>Because your <span class='u-bold'>Monitored Client needs to test everyday,</span> we suggest our:</span><br/><br/><span style='color: #00abdf;'>Level 2 - Daily Testing Program</span>",
+        "<span style='font-size: 20px;'>Because your <span class='u-bold'>Monitored Client needs to test every day,</span> we suggest our:</span><br/><br/><span style='color: #00abdf;'>Level 2 - Daily Testing Program</span>",
       textHtml:
-        "<span style='font-size: 16px;'>Consistent monitoring, 7 days a week. Testing schedules managed by Soberlink.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $180<span style='font-size: 10px;'>/mo</span> to $285<span style='font-size: 10px;'>/mo</span></span>",
+        "<span style='font-size: 16px;'>Consistent monitoring, 7 days a week. Testing schedules managed by Soberlink.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $180<span style='font-size: 10px;'>/mo</span> to $305<span style='font-size: 10px;'>/mo</span></span>",
       imageUrl:
         "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/69b09a0c54e30e7580833743_level-2.avif",
       primaryCta: {
@@ -1154,7 +1154,7 @@ window.quizConfig = {
       headlineHtml:
         "<span style='font-size: 20px;'>Because your <span class='u-bold'>Monitored Client only needs to test on parenting days,</span> we suggest our:</span><br/><br/><span style='color: #00abdf;'>Level 1 - Parenting Time Only Program.</span>",
       textHtml:
-        "<span style='font-size: 16px;'>This plan allows you to test only on days that you need to show proof of sobriety.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $140<span style='font-size: 10px;'>/mo</span> to $245<span style='font-size: 10px;'>/mo</span></span>",
+        "<span style='font-size: 16px;'>This plan allows you to test only on days that you need to show proof of sobriety.</span><br/><span style='font-size: 12px; font-weight: bold;'>Plans range from $140<span style='font-size: 10px;'>/mo</span> to $260<span style='font-size: 10px;'>/mo</span></span>",
       imageUrl:
         "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/69a8913be2c8175724ce3d4f_Level-1-Photo%201.avif",
       primaryCta: { label: "Next", nextId: "qB5L1_testingDays_receiver" },
@@ -1177,7 +1177,7 @@ window.quizConfig = {
         {
           value: "needMoreThanTwenty",
           labelHtml:
-            "The Monitored Client needs more than 20 testing days per month.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $245<span style='font-size: 10px;'>/mo</span></span>",
+            "The Monitored Client needs more than 20 testing days per month.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $260<span style='font-size: 10px;'>/mo</span></span>",
           icon: {
             url: "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/69a8be1088cb4c64a242b2bd_Icon-Calendar-20-Plus-Days.avif",
             alt: "calendar icon",
@@ -1387,7 +1387,7 @@ window.quizConfig = {
         {
           value: "onlyMe",
           labelHtml:
-            "<span class='u-normal'>The</span> results <span class='u-normal'>only need to be</span> shared with me.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $180<span style='font-size: 10px;'>/mo</span></span>",
+            "<span class='u-normal'>The</span> results <span class='u-normal'>only need to be</span> shared with me.<br/><span class='u-normal' style='font-size: 12px;'>Plans start at $175<span style='font-size: 10px;'>/mo</span></span>",
           icon: {
             url: "https://cdn.prod.website-files.com/5f001b69b01d2658098e3f5c/698131dd4bad2f8d698ab385_One%20Person.png",
             alt: "one person",
@@ -1643,8 +1643,7 @@ window.quizConfig = {
           value: "fourMonths",
           labelHtml:
             "<span class='u-normal'>I plan to monitor for at least</span> 4 months.",
-          metaHtml:
-            "<div style='font-size: 16px;'>Soberlink 7.0 Device Price</div>",
+          metaHtml: "<div style='font-size: 16px;'>Soberlink 7.0 Device Price</div>",
           smartphoneReq: "$100 savings when committing to 4 months",
           subMetaHtml: "Requires a 120-Day Monitoring Commitment",
           priceRef: {
@@ -1662,8 +1661,7 @@ window.quizConfig = {
           value: "noCommitment",
           labelHtml:
             "<span class='u-normal'>I plan to monitor</span> as needed.",
-          metaHtml:
-            "<div style='font-size: 16px;'>Soberlink 7.0 Device Price</div>",
+          metaHtml: "<div style='font-size: 16px;'>Soberlink 7.0 Device Price</div>",
           smartphoneReq: "No savings without committing",
           subMetaHtml: "No monitoring commitment required",
           priceRef: { kind: "device", device: "s7", commitment: "buy" },
@@ -2189,4 +2187,5 @@ window.quizConfig = {
       nextId: null,
     },
   },
+
 };
