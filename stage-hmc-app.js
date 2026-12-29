@@ -6,6 +6,7 @@ const _preloaded = new Set();
 // Keep in sync with the <option value="..."> attributes in the Webflow page.
 const HEAR_OTHER = "Other";
 const HEAR_RECOVERY_COMMUNITY = "Recovery Community";
+const HEAR_OTHER_ATTORNEY = "Other Attorney";
 
 // Devices the quiz can sell. Keys match sl_global_device_commitment_pricing,
 // sl_global_net_suite_item_id_2 and the `devices` block of the config.
@@ -43,6 +44,7 @@ const app = createApp({
       hear: "",
       howHearOther: "",
       howHearRC: "",
+      howHearAttorney: "",
       bagModalError: "",
       bagModalState: "form",
       terms: false,
@@ -56,7 +58,6 @@ const app = createApp({
       inquiryMessage: "",
       inquiryModalState: "form",
       inquiryModalError: "",
-
     };
   },
   computed: {
@@ -75,15 +76,20 @@ const app = createApp({
     isHowHearRC() {
       return this.isShareProgram && this.hear === HEAR_RECOVERY_COMMUNITY;
     },
+    isHowHearAttorney() {
+      return this.isShareProgram && this.hear === HEAR_OTHER_ATTORNEY;
+    },
     canSubmitBagForm() {
       const email = String(this.bagEmail || "").trim();
       const hear = String(this.hear || "").trim();
       const other = String(this.howHearOther || "").trim();
       const rc = String(this.howHearRC || "").trim();
+      const attorney = String(this.howHearAttorney || "").trim();
 
       if (!email || !hear || !this.terms) return false;
       if (this.isHowHearOther && !other) return false;
       if (this.isHowHearRC && !rc) return false;
+      if (this.isHowHearAttorney && !attorney) return false;
 
       return true;
     },
@@ -115,6 +121,11 @@ const app = createApp({
       if (this.isHowHearOther && !String(this.howHearOther || "").trim())
         return false;
       if (this.isHowHearRC && !String(this.howHearRC || "").trim())
+        return false;
+      if (
+        this.isHowHearAttorney &&
+        !String(this.howHearAttorney || "").trim()
+      )
         return false;
 
       return true;
@@ -334,6 +345,10 @@ const app = createApp({
 
       if (newVal !== HEAR_RECOVERY_COMMUNITY) {
         this.howHearRC = "";
+      }
+
+      if (newVal !== HEAR_OTHER_ATTORNEY) {
+        this.howHearAttorney = "";
       }
     },
   },
@@ -598,6 +613,7 @@ const app = createApp({
       this.hear = "";
       this.howHearOther = "";
       this.howHearRC = "";
+      this.howHearAttorney = "";
       this.terms = false;
     },
     validateBagResultsForm() {
@@ -605,6 +621,7 @@ const app = createApp({
       const hear = String(this.hear || "").trim();
       const other = String(this.howHearOther || "").trim();
       const rc = String(this.howHearRC || "").trim();
+      const attorney = String(this.howHearAttorney || "").trim();
 
       if (!email) {
         this.bagModalError = this.isShareProgram
@@ -632,6 +649,11 @@ const app = createApp({
 
       if (this.isHowHearRC && !rc) {
         this.bagModalError = "Please tell us which recovery community.";
+        return false;
+      }
+
+      if (this.isHowHearAttorney && !attorney) {
+        this.bagModalError = "Please specify the type of attorney.";
         return false;
       }
 
@@ -749,6 +771,14 @@ const app = createApp({
       if (this.isHowHearRC && !String(this.howHearRC || "").trim()) {
         this.emailModalState = "form";
         this.emailModalError = "Please tell us which recovery community.";
+        return;
+      }
+      if (
+        this.isHowHearAttorney &&
+        !String(this.howHearAttorney || "").trim()
+      ) {
+        this.emailModalState = "form";
+        this.emailModalError = "Please specify the type of attorney.";
         return;
       }
 
@@ -1323,6 +1353,7 @@ const app = createApp({
       this.hear = "";
       this.howHearOther = "";
       this.howHearRC = "";
+      this.howHearAttorney = "";
       this.openModal("emailResults");
     },
     toggleMulti(value) {
@@ -1486,6 +1517,7 @@ const app = createApp({
         row.hear = this.hear || "";
         row.howHearOther = this.howHearOther || "";
         row.howHearRC = this.howHearRC || "";
+        row.howHearAttorney = this.howHearAttorney || "";
       }
 
       if (this.submissionSource === "bag") {
@@ -1706,7 +1738,6 @@ const app = createApp({
         !device.includes("monitored client")
       );
     },
-
   },
 });
 
