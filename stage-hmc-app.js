@@ -6,7 +6,7 @@ const _preloaded = new Set();
 // Keep in sync with the <option value="..."> attributes in the Webflow page.
 const HEAR_OTHER = "Other";
 const HEAR_RECOVERY_COMMUNITY = "Recovery Community";
-const HEAR_OTHER_ATTORNEY = "Other Attorney";
+const HEAR_OTHER_ATTORNEY = "Attorney";
 
 // Devices the quiz can sell. Keys match sl_global_device_commitment_pricing,
 // sl_global_net_suite_item_id_2 and the `devices` block of the config.
